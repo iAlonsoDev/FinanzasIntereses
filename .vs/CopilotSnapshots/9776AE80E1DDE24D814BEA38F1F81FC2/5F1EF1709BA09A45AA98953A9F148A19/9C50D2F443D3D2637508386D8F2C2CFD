@@ -1,0 +1,142 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Windows.Forms;
+
+namespace FinanzasIntereses
+{
+    public partial class Form1 : Form
+    {
+        private Repositorio _repo;
+        private CalculadoraIntereses _calculadora;
+        private readonly List<Movimiento> _movimientos = new List<Movimiento>();
+        private List<ResultadoCalculo> _resultados = new List<ResultadoCalculo>();
+
+        public Form1()
+        {
+            InitializeComponent();
+
+            // Ocultar controles innecesarios
+            this.BtnEliminar.Visible = false;
+
+            try
+            {
+                // El nombre debe coincidir exactamente con el de App.config
+                string conn = ConfigurationManager
+                    .ConnectionStrings["FinanzasIntereses"]
+                    .ConnectionString;
+
+                _repo = new Repositorio(conn);
+                _calculadora = new CalculadoraIntereses();
+            }
+            catch
+            {
+                // En tiempo de diseño, esto puede fallar. No hacer nada.
+            }
+        }
+
+       
+
+
+        // ── Insertar ───────────────────────────────────────────────────
+
+        private void BtnInsertar_Click(object sender, EventArgs e)
+        {
+            if (_repo == null)
+            {
+                MessageBox.Show("Error: El repositorio no está inicializado.",
+                                "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (!decimal.TryParse(montoTextBox.Text, out decimal monto) || monto <= 0)
+            {
+                MessageBox.Show("Ingrese un monto válido (número positivo).",
+                                "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            string tipo = tipoComboBox.Text;
+            if (tipo != "APORTE" && tipo != "RETIRO")
+            {
+                MessageBox.Show("Seleccione el tipo: APORTE o RETIRO.",
+                                "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Los retiros se guardan como valor negativo en la BD
+            decimal montoFinal = tipo == "RETIRO" ? -monto : monto;
+
+            var mov = new Movimiento
+            {
+                Fecha = fechaDateTimePicker.Value.Date,
+                Monto = montoFinal,
+                Tipo = tipo,
+                Descripcion = descripcionTextBox.Text
+            };
+
+            try
+            {
+                // Guardar en base de datos
+                _repo.InsertarMovimiento(mov);
+
+
+                // Limpiar campos
+                montoTextBox.Clear();
+                descripcionTextBox?.Clear();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al insertar movimiento:\n{ex.Message}",
+                                "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        // ── Calcular ───────────────────────────────────────────────────
+
+        private void BtnCalcular_Click(object sender, EventArgs e)
+        {
+            if (_repo == null || _calculadora == null)
+            {
+                MessageBox.Show("Error: Las dependencias no están inicializadas.",
+                                "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            try
+            {
+                // Opción A: ejecutar el stored procedure (calcula y guarda en ResultadosCalculo)
+                _repo.EjecutarCalculoSP();
+                _resultados = _repo.ObtenerResultados();
+
+                // Opción B (alternativa local, sin tocar la BD):
+                // var tasas = _repo.ObtenerTasas();
+                // _resultados = _calculadora.Calcular(_movimientos, tasas);
+
+                resultadosCalculoDataGridView.DataSource = null;
+                resultadosCalculoDataGridView.DataSource = _resultados;
+                ActualizarSaldoHeader();
+
+                MessageBox.Show("Cálculo completado correctamente.",
+                                "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al calcular intereses:\n{ex.Message}",
+                                "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+
+
+        private void ActualizarSaldoHeader()
+        {
+            if (_resultados == null || _resultados.Count == 0) return;
+            var ultimo = _resultados[_resultados.Count - 1];
+            lblSaldoActual.Text = $"Saldo actual:  L {ultimo.SaldoFinal:N2}";
+        }
+
+       
+
+    }
+}

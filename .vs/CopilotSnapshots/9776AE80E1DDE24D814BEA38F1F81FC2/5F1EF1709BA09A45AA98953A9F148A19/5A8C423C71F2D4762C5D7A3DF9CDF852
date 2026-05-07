@@ -1,0 +1,516 @@
+﻿using System;
+
+namespace FinanzasIntereses
+{
+    partial class Form1
+    {
+        private System.ComponentModel.IContainer components = null;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null)) components.Dispose();
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        private void InitializeComponent()
+        {
+            this.components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
+
+            // ── Instancias ─────────────────────────────────────────────
+            this.pnlHeader = new System.Windows.Forms.Panel();
+            this.lblTitulo = new System.Windows.Forms.Label();
+            this.lblSaldoActual = new System.Windows.Forms.Label();
+            this.pnlInputs = new System.Windows.Forms.Panel();
+            this.lblFecha = new System.Windows.Forms.Label();
+            this.fechaDateTimePicker = new System.Windows.Forms.DateTimePicker();
+            this.lblMonto = new System.Windows.Forms.Label();
+            this.montoTextBox = new System.Windows.Forms.TextBox();
+            this.lblTipo = new System.Windows.Forms.Label();
+            this.tipoComboBox = new System.Windows.Forms.ComboBox();
+            this.lblDescripcion = new System.Windows.Forms.Label();
+            this.descripcionTextBox = new System.Windows.Forms.TextBox();
+            this.BtnInsertar = new System.Windows.Forms.Button();
+            this.BtnCalcular = new System.Windows.Forms.Button();
+            this.BtnEliminar = new System.Windows.Forms.Button();
+            this.pnlGrid = new System.Windows.Forms.Panel();
+            this.lblResultados = new System.Windows.Forms.Label();
+            this.resultadosCalculoDataGridView = new System.Windows.Forms.DataGridView();
+            this.movimientosBindingNavigator = new System.Windows.Forms.BindingNavigator(this.components);
+            this.bindingNavigatorAddNewItem = new System.Windows.Forms.ToolStripButton();
+            this.bindingNavigatorCountItem = new System.Windows.Forms.ToolStripLabel();
+            this.bindingNavigatorDeleteItem = new System.Windows.Forms.ToolStripButton();
+            this.bindingNavigatorMoveFirstItem = new System.Windows.Forms.ToolStripButton();
+            this.bindingNavigatorMovePreviousItem = new System.Windows.Forms.ToolStripButton();
+            this.bindingNavigatorSeparator = new System.Windows.Forms.ToolStripSeparator();
+            this.bindingNavigatorPositionItem = new System.Windows.Forms.ToolStripTextBox();
+            this.bindingNavigatorSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+            this.bindingNavigatorMoveNextItem = new System.Windows.Forms.ToolStripButton();
+            this.bindingNavigatorMoveLastItem = new System.Windows.Forms.ToolStripButton();
+            this.bindingNavigatorSeparator2 = new System.Windows.Forms.ToolStripSeparator();
+            this.movimientosBindingNavigatorSaveItem = new System.Windows.Forms.ToolStripButton();
+            this.movimientosBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.finanzasInteresesDataSet = new FinanzasIntereses.FinanzasInteresesDataSet();
+            this.resultadosCalculoBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.tableAdapterManager = new FinanzasIntereses.FinanzasInteresesDataSetTableAdapters.TableAdapterManager();
+            this.resultadosCalculoTableAdapter = new FinanzasIntereses.FinanzasInteresesDataSetTableAdapters.ResultadosCalculoTableAdapter();
+
+            // Columnas del DataGridView
+            this.colId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colFecha = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colDias = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colSaldoAnterior = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colTasaAplicada = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colInteresGenerado = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colMovimiento = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colSaldoFinal = new System.Windows.Forms.DataGridViewTextBoxColumn();
+
+            ((System.ComponentModel.ISupportInitialize)(this.movimientosBindingNavigator)).BeginInit();
+            this.movimientosBindingNavigator.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.resultadosCalculoDataGridView)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.movimientosBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.finanzasInteresesDataSet)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.resultadosCalculoBindingSource)).BeginInit();
+            this.pnlHeader.SuspendLayout();
+            this.pnlInputs.SuspendLayout();
+            this.pnlGrid.SuspendLayout();
+            this.SuspendLayout();
+
+            // ── Paleta de colores ──────────────────────────────────────
+            var colorFondo = System.Drawing.Color.FromArgb(240, 242, 245);
+            var colorHeader = System.Drawing.Color.FromArgb(8, 80, 65);
+            var colorPanel = System.Drawing.Color.White;
+            var colorBorde = System.Drawing.Color.FromArgb(220, 222, 220);
+            var colorTeal = System.Drawing.Color.FromArgb(29, 158, 117);
+            var colorAzul = System.Drawing.Color.FromArgb(55, 138, 221);
+            var colorRojo = System.Drawing.Color.FromArgb(210, 60, 60);
+            var colorTextoClaro = System.Drawing.Color.FromArgb(100, 110, 105);
+            var fuenteBase = new System.Drawing.Font("Segoe UI", 9.5f);
+            var fuenteTitulo = new System.Drawing.Font("Segoe UI", 16f, System.Drawing.FontStyle.Regular);
+            var fuenteLabel = new System.Drawing.Font("Segoe UI", 8.5f);
+            var fuenteBoton = new System.Drawing.Font("Segoe UI", 9.5f, System.Drawing.FontStyle.Regular);
+
+            // ── HEADER ────────────────────────────────────────────────
+            this.pnlHeader.BackColor = colorHeader;
+            this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlHeader.Height = 64;
+            this.pnlHeader.Padding = new System.Windows.Forms.Padding(20, 0, 20, 0);
+            this.pnlHeader.Controls.AddRange(new System.Windows.Forms.Control[] { this.lblTitulo, this.lblSaldoActual });
+
+            this.lblTitulo.AutoSize = true;
+            this.lblTitulo.Font = fuenteTitulo;
+            this.lblTitulo.ForeColor = System.Drawing.Color.White;
+            this.lblTitulo.Text = "Finanzas · Intereses Escalonados";
+            this.lblTitulo.Location = new System.Drawing.Point(20, 18);
+
+            this.lblSaldoActual.AutoSize = true;
+            this.lblSaldoActual.Font = new System.Drawing.Font("Segoe UI", 9f);
+            this.lblSaldoActual.ForeColor = System.Drawing.Color.FromArgb(159, 225, 203);
+            this.lblSaldoActual.Text = "";
+            this.lblSaldoActual.Location = new System.Drawing.Point(700, 23);
+            this.lblSaldoActual.Name = "lblSaldoActual";
+
+            // ── BINDING NAVIGATOR ─────────────────────────────────────
+            this.movimientosBindingNavigator.AddNewItem = this.bindingNavigatorAddNewItem;
+            this.movimientosBindingNavigator.BindingSource = this.movimientosBindingSource;
+            this.movimientosBindingNavigator.CountItem = this.bindingNavigatorCountItem;
+            this.movimientosBindingNavigator.DeleteItem = this.bindingNavigatorDeleteItem;
+            this.movimientosBindingNavigator.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+                this.bindingNavigatorMoveFirstItem, this.bindingNavigatorMovePreviousItem,
+                this.bindingNavigatorSeparator,     this.bindingNavigatorPositionItem,
+                this.bindingNavigatorCountItem,     this.bindingNavigatorSeparator1,
+                this.bindingNavigatorMoveNextItem,  this.bindingNavigatorMoveLastItem });
+            this.movimientosBindingNavigator.MoveFirstItem = this.bindingNavigatorMoveFirstItem;
+            this.movimientosBindingNavigator.MoveLastItem = this.bindingNavigatorMoveLastItem;
+            this.movimientosBindingNavigator.MoveNextItem = this.bindingNavigatorMoveNextItem;
+            this.movimientosBindingNavigator.MovePreviousItem = this.bindingNavigatorMovePreviousItem;
+            this.movimientosBindingNavigator.PositionItem = this.bindingNavigatorPositionItem;
+            this.movimientosBindingNavigator.AddNewItem = null;
+            this.movimientosBindingNavigator.DeleteItem = null;
+            this.movimientosBindingNavigator.Dock = System.Windows.Forms.DockStyle.None;
+            this.movimientosBindingNavigator.Location = new System.Drawing.Point(0, 64);
+            this.movimientosBindingNavigator.Size = new System.Drawing.Size(1020, 25);
+            this.movimientosBindingNavigator.BackColor = System.Drawing.Color.FromArgb(230, 232, 230);
+            this.movimientosBindingNavigator.Name = "movimientosBindingNavigator";
+
+            this.bindingNavigatorAddNewItem.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.bindingNavigatorAddNewItem.Image = ((System.Drawing.Image)(resources.GetObject("bindingNavigatorAddNewItem.Image")));
+            this.bindingNavigatorAddNewItem.Name = "bindingNavigatorAddNewItem";
+            this.bindingNavigatorAddNewItem.RightToLeftAutoMirrorImage = true;
+            this.bindingNavigatorAddNewItem.Size = new System.Drawing.Size(23, 22);
+            this.bindingNavigatorAddNewItem.Text = "Add new";
+
+            this.bindingNavigatorCountItem.Name = "bindingNavigatorCountItem";
+            this.bindingNavigatorCountItem.Size = new System.Drawing.Size(35, 22);
+            this.bindingNavigatorCountItem.Text = "de {0}";
+
+            this.bindingNavigatorDeleteItem.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.bindingNavigatorDeleteItem.Image = ((System.Drawing.Image)(resources.GetObject("bindingNavigatorDeleteItem.Image")));
+            this.bindingNavigatorDeleteItem.Name = "bindingNavigatorDeleteItem";
+            this.bindingNavigatorDeleteItem.RightToLeftAutoMirrorImage = true;
+            this.bindingNavigatorDeleteItem.Size = new System.Drawing.Size(23, 22);
+            this.bindingNavigatorDeleteItem.Text = "Delete";
+
+            this.bindingNavigatorMoveFirstItem.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.bindingNavigatorMoveFirstItem.Image = ((System.Drawing.Image)(resources.GetObject("bindingNavigatorMoveFirstItem.Image")));
+            this.bindingNavigatorMoveFirstItem.Name = "bindingNavigatorMoveFirstItem";
+            this.bindingNavigatorMoveFirstItem.RightToLeftAutoMirrorImage = true;
+            this.bindingNavigatorMoveFirstItem.Size = new System.Drawing.Size(23, 22);
+
+            this.bindingNavigatorMovePreviousItem.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.bindingNavigatorMovePreviousItem.Image = ((System.Drawing.Image)(resources.GetObject("bindingNavigatorMovePreviousItem.Image")));
+            this.bindingNavigatorMovePreviousItem.Name = "bindingNavigatorMovePreviousItem";
+            this.bindingNavigatorMovePreviousItem.RightToLeftAutoMirrorImage = true;
+            this.bindingNavigatorMovePreviousItem.Size = new System.Drawing.Size(23, 22);
+
+            this.bindingNavigatorSeparator.Name = "bindingNavigatorSeparator";
+            this.bindingNavigatorSeparator.Size = new System.Drawing.Size(6, 25);
+            this.bindingNavigatorSeparator1.Name = "bindingNavigatorSeparator1";
+            this.bindingNavigatorSeparator1.Size = new System.Drawing.Size(6, 25);
+            this.bindingNavigatorSeparator2.Name = "bindingNavigatorSeparator2";
+            this.bindingNavigatorSeparator2.Size = new System.Drawing.Size(6, 25);
+
+            this.bindingNavigatorPositionItem.AccessibleName = "Position";
+            this.bindingNavigatorPositionItem.AutoSize = false;
+            this.bindingNavigatorPositionItem.Name = "bindingNavigatorPositionItem";
+            this.bindingNavigatorPositionItem.Size = new System.Drawing.Size(50, 23);
+            this.bindingNavigatorPositionItem.Text = "0";
+
+            this.bindingNavigatorMoveNextItem.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.bindingNavigatorMoveNextItem.Image = ((System.Drawing.Image)(resources.GetObject("bindingNavigatorMoveNextItem.Image")));
+            this.bindingNavigatorMoveNextItem.Name = "bindingNavigatorMoveNextItem";
+            this.bindingNavigatorMoveNextItem.RightToLeftAutoMirrorImage = true;
+            this.bindingNavigatorMoveNextItem.Size = new System.Drawing.Size(23, 22);
+
+            this.bindingNavigatorMoveLastItem.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.bindingNavigatorMoveLastItem.Image = ((System.Drawing.Image)(resources.GetObject("bindingNavigatorMoveLastItem.Image")));
+            this.bindingNavigatorMoveLastItem.Name = "bindingNavigatorMoveLastItem";
+            this.bindingNavigatorMoveLastItem.RightToLeftAutoMirrorImage = true;
+            this.bindingNavigatorMoveLastItem.Size = new System.Drawing.Size(23, 22);
+
+            this.movimientosBindingNavigatorSaveItem.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.movimientosBindingNavigatorSaveItem.Image = ((System.Drawing.Image)(resources.GetObject("movimientosBindingNavigatorSaveItem.Image")));
+            this.movimientosBindingNavigatorSaveItem.Name = "movimientosBindingNavigatorSaveItem";
+            this.movimientosBindingNavigatorSaveItem.Size = new System.Drawing.Size(23, 22);
+            this.movimientosBindingNavigatorSaveItem.Text = "Save Data";
+
+            // ── PANEL DE INPUTS ───────────────────────────────────────
+            this.pnlInputs.BackColor = colorPanel;
+            this.pnlInputs.Location = new System.Drawing.Point(0, 89);
+            this.pnlInputs.Size = new System.Drawing.Size(1020, 110);
+            this.pnlInputs.Padding = new System.Windows.Forms.Padding(20, 10, 20, 10);
+            this.pnlInputs.Controls.AddRange(new System.Windows.Forms.Control[] {
+                this.lblFecha, this.fechaDateTimePicker,
+                this.lblMonto, this.montoTextBox,
+                this.lblTipo,  this.tipoComboBox,
+                this.lblDescripcion, this.descripcionTextBox,
+                this.BtnInsertar, this.BtnCalcular, this.BtnEliminar
+            });
+
+            // Labels del panel
+            this.lblFecha.AutoSize = true;
+            this.lblFecha.Font = fuenteLabel;
+            this.lblFecha.ForeColor = colorTextoClaro;
+            this.lblFecha.Text = "Fecha";
+            this.lblFecha.Location = new System.Drawing.Point(24, 14);
+
+            this.lblMonto.AutoSize = true;
+            this.lblMonto.Font = fuenteLabel;
+            this.lblMonto.ForeColor = colorTextoClaro;
+            this.lblMonto.Text = "Monto (L)";
+            this.lblMonto.Location = new System.Drawing.Point(230, 14);
+
+            this.lblTipo.AutoSize = true;
+            this.lblTipo.Font = fuenteLabel;
+            this.lblTipo.ForeColor = colorTextoClaro;
+            this.lblTipo.Text = "Tipo";
+            this.lblTipo.Location = new System.Drawing.Point(410, 14);
+
+            this.lblDescripcion.AutoSize = true;
+            this.lblDescripcion.Font = fuenteLabel;
+            this.lblDescripcion.ForeColor = colorTextoClaro;
+            this.lblDescripcion.Text = "Descripción";
+            this.lblDescripcion.Location = new System.Drawing.Point(540, 14);
+
+            // DateTimePicker
+            this.fechaDateTimePicker.DataBindings.Add(new System.Windows.Forms.Binding("Value", this.movimientosBindingSource, "Fecha", true));
+            this.fechaDateTimePicker.Font = fuenteBase;
+            this.fechaDateTimePicker.Location = new System.Drawing.Point(24, 34);
+            this.fechaDateTimePicker.Size = new System.Drawing.Size(190, 26);
+            this.fechaDateTimePicker.Name = "fechaDateTimePicker";
+            this.fechaDateTimePicker.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+
+            // MontoTextBox
+            this.montoTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.movimientosBindingSource, "Monto", true));
+            this.montoTextBox.Font = fuenteBase;
+            this.montoTextBox.Location = new System.Drawing.Point(230, 34);
+            this.montoTextBox.Size = new System.Drawing.Size(160, 26);
+            this.montoTextBox.Name = "montoTextBox";
+            this.montoTextBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+
+            // TipoComboBox
+            this.tipoComboBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.movimientosBindingSource, "Tipo", true));
+            this.tipoComboBox.Font = fuenteBase;
+            this.tipoComboBox.Location = new System.Drawing.Point(410, 34);
+            this.tipoComboBox.Size = new System.Drawing.Size(110, 26);
+            this.tipoComboBox.Name = "tipoComboBox";
+            this.tipoComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.tipoComboBox.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.tipoComboBox.Items.AddRange(new object[] { "APORTE", "RETIRO" });
+
+            // DescripcionTextBox
+            this.descripcionTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.movimientosBindingSource, "Descripcion", true));
+            this.descripcionTextBox.Font = fuenteBase;
+            this.descripcionTextBox.Location = new System.Drawing.Point(540, 34);
+            this.descripcionTextBox.Size = new System.Drawing.Size(200, 26);
+            this.descripcionTextBox.Name = "descripcionTextBox";
+            this.descripcionTextBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+
+            // Botones
+            this.BtnInsertar.Text = "Insertar";
+            this.BtnInsertar.Font = fuenteBoton;
+            this.BtnInsertar.Location = new System.Drawing.Point(760, 28);
+            this.BtnInsertar.Size = new System.Drawing.Size(110, 34);
+            this.BtnInsertar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BtnInsertar.BackColor = colorTeal;
+            this.BtnInsertar.ForeColor = System.Drawing.Color.White;
+            this.BtnInsertar.FlatAppearance.BorderColor = colorTeal;
+            this.BtnInsertar.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(Math.Max(0, colorTeal.R - 20), Math.Max(0, colorTeal.G - 20), Math.Max(0, colorTeal.B - 20));
+            this.BtnInsertar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.BtnInsertar.Name = "BtnInsertar";
+
+            this.BtnCalcular.Text = "Calcular";
+            this.BtnCalcular.Font = fuenteBoton;
+            this.BtnCalcular.Location = new System.Drawing.Point(880, 28);
+            this.BtnCalcular.Size = new System.Drawing.Size(110, 34);
+            this.BtnCalcular.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BtnCalcular.BackColor = colorAzul;
+            this.BtnCalcular.ForeColor = System.Drawing.Color.White;
+            this.BtnCalcular.FlatAppearance.BorderColor = colorAzul;
+            this.BtnCalcular.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(Math.Max(0, colorAzul.R - 20), Math.Max(0, colorAzul.G - 20), Math.Max(0, colorAzul.B - 20));
+            this.BtnCalcular.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.BtnCalcular.Name = "BtnCalcular";
+
+            this.BtnEliminar.Text = "Eliminar";
+            this.BtnEliminar.Font = fuenteBoton;
+            this.BtnEliminar.Location = new System.Drawing.Point(760, 66);
+            this.BtnEliminar.Size = new System.Drawing.Size(110, 26);
+            this.BtnEliminar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BtnEliminar.BackColor = colorRojo;
+            this.BtnEliminar.ForeColor = System.Drawing.Color.White;
+            this.BtnEliminar.FlatAppearance.BorderColor = colorRojo;
+            this.BtnEliminar.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(Math.Max(0, colorRojo.R - 20), Math.Max(0, colorRojo.G - 20), Math.Max(0, colorRojo.B - 20));
+            this.BtnEliminar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.BtnEliminar.Name = "BtnEliminar";
+            this.BtnInsertar.Click += new System.EventHandler(this.BtnInsertar_Click);
+            this.BtnCalcular.Click += new System.EventHandler(this.BtnCalcular_Click);
+
+            // ── PANEL DEL GRID ────────────────────────────────────────
+            this.pnlGrid.BackColor = colorFondo;
+            this.pnlGrid.Location = new System.Drawing.Point(0, 199);
+            this.pnlGrid.Size = new System.Drawing.Size(1020, 390);
+            this.pnlGrid.Padding = new System.Windows.Forms.Padding(16, 10, 16, 16);
+            this.pnlGrid.Controls.AddRange(new System.Windows.Forms.Control[] { this.lblResultados, this.resultadosCalculoDataGridView });
+
+            this.lblResultados.AutoSize = true;
+            this.lblResultados.Font = new System.Drawing.Font("Segoe UI", 9f, System.Drawing.FontStyle.Regular);
+            this.lblResultados.ForeColor = colorTextoClaro;
+            this.lblResultados.Text = "Resultados del cálculo";
+            this.lblResultados.Location = new System.Drawing.Point(16, 10);
+
+            // ── DATAGRIDVIEW ──────────────────────────────────────────
+            this.resultadosCalculoDataGridView.DataSource = this.resultadosCalculoBindingSource;
+            this.resultadosCalculoDataGridView.AutoGenerateColumns = false;
+            this.resultadosCalculoDataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.resultadosCalculoDataGridView.Location = new System.Drawing.Point(16, 32);
+            this.resultadosCalculoDataGridView.Size = new System.Drawing.Size(984, 342);
+            this.resultadosCalculoDataGridView.Name = "resultadosCalculoDataGridView";
+            this.resultadosCalculoDataGridView.ReadOnly = true;
+            this.resultadosCalculoDataGridView.AllowUserToAddRows = false;
+            this.resultadosCalculoDataGridView.AllowUserToDeleteRows = false;
+            this.resultadosCalculoDataGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.resultadosCalculoDataGridView.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.resultadosCalculoDataGridView.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            this.resultadosCalculoDataGridView.RowHeadersVisible = false;
+            this.resultadosCalculoDataGridView.Font = new System.Drawing.Font("Segoe UI", 9f);
+            this.resultadosCalculoDataGridView.BackgroundColor = colorPanel;
+            this.resultadosCalculoDataGridView.GridColor = colorBorde;
+            this.resultadosCalculoDataGridView.RowTemplate.Height = 28;
+            this.resultadosCalculoDataGridView.DefaultCellStyle.BackColor = colorPanel;
+            this.resultadosCalculoDataGridView.DefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(40, 40, 40);
+            this.resultadosCalculoDataGridView.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(225, 245, 238);
+            this.resultadosCalculoDataGridView.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(8, 80, 65);
+            this.resultadosCalculoDataGridView.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 249);
+            this.resultadosCalculoDataGridView.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(30, 30, 30);
+            this.resultadosCalculoDataGridView.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(180, 180, 180);
+            this.resultadosCalculoDataGridView.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 8.5f, System.Drawing.FontStyle.Regular);
+            this.resultadosCalculoDataGridView.EnableHeadersVisualStyles = false;
+
+            // Columnas
+            var R = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+
+            this.colId.DataPropertyName = "Id";
+            this.colId.HeaderText = "#";
+            this.colId.Width = 42;
+            this.colId.DefaultCellStyle.Alignment = R;
+            this.colId.HeaderCell.Style.Alignment = R;
+
+            this.colFecha.DataPropertyName = "Fecha";
+            this.colFecha.HeaderText = "Fecha";
+            this.colFecha.Width = 100;
+            this.colFecha.DefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.colFecha.HeaderCell.Style.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+
+            this.colDias.DataPropertyName = "Dias";
+            this.colDias.HeaderText = "Días";
+            this.colDias.Width = 55;
+            this.colDias.DefaultCellStyle.Alignment = R;
+            this.colDias.HeaderCell.Style.Alignment = R;
+
+            this.colSaldoAnterior.DataPropertyName = "SaldoAnterior";
+            this.colSaldoAnterior.HeaderText = "Saldo anterior";
+            this.colSaldoAnterior.Width = 130;
+            this.colSaldoAnterior.DefaultCellStyle.Alignment = R;
+            this.colSaldoAnterior.HeaderCell.Style.Alignment = R;
+
+            this.colTasaAplicada.DataPropertyName = "TasaAplicada";
+            this.colTasaAplicada.HeaderText = "Tasa";
+            this.colTasaAplicada.Width = 70;
+            this.colTasaAplicada.DefaultCellStyle.Alignment = R;
+            this.colTasaAplicada.HeaderCell.Style.Alignment = R;
+
+            this.colInteresGenerado.DataPropertyName = "InteresGenerado";
+            this.colInteresGenerado.HeaderText = "Interés";
+            this.colInteresGenerado.Width = 110;
+            this.colInteresGenerado.DefaultCellStyle.Alignment = R;
+            this.colInteresGenerado.HeaderCell.Style.Alignment = R;
+
+            this.colMovimiento.DataPropertyName = "Movimiento";
+            this.colMovimiento.HeaderText = "Movimiento";
+            this.colMovimiento.Width = 120;
+            this.colMovimiento.DefaultCellStyle.Alignment = R;
+            this.colMovimiento.HeaderCell.Style.Alignment = R;
+
+            this.colSaldoFinal.DataPropertyName = "SaldoFinal";
+            this.colSaldoFinal.HeaderText = "Saldo final";
+            this.colSaldoFinal.Width = 130;
+            this.colSaldoFinal.DefaultCellStyle.Alignment = R;
+            this.colSaldoFinal.HeaderCell.Style.Alignment = R;
+
+            this.colTasaAplicada.DefaultCellStyle.Format = "P2";
+            this.colSaldoAnterior.DefaultCellStyle.Format = "N2";
+            this.colInteresGenerado.DefaultCellStyle.Format = "N2";
+            this.colMovimiento.DefaultCellStyle.Format = "N2";
+            this.colSaldoFinal.DefaultCellStyle.Format = "N2";
+            this.colFecha.DefaultCellStyle.Format = "dd/MM/yyyy";
+
+            // Color verde para interés y azul/rojo para movimientos
+            this.colInteresGenerado.DefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(15, 130, 90);
+            this.resultadosCalculoDataGridView.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+                this.colId, this.colFecha, this.colDias, this.colSaldoAnterior,
+                this.colTasaAplicada, this.colInteresGenerado, this.colMovimiento, this.colSaldoFinal
+            });
+
+            // ── BindingSources / DataSet ───────────────────────────────
+            this.movimientosBindingSource.DataMember = "Movimientos";
+            this.movimientosBindingSource.DataSource = this.finanzasInteresesDataSet;
+            this.resultadosCalculoBindingSource.DataMember = "ResultadosCalculo";
+            this.resultadosCalculoBindingSource.DataSource = this.finanzasInteresesDataSet;
+            this.finanzasInteresesDataSet.DataSetName = "FinanzasInteresesDataSet";
+            this.finanzasInteresesDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            this.resultadosCalculoTableAdapter.ClearBeforeFill = true;
+            this.tableAdapterManager.BackupDataSetBeforeUpdate = false;
+            this.tableAdapterManager.ResultadosCalculoTableAdapter = null;
+            this.tableAdapterManager.UpdateOrder = FinanzasIntereses.FinanzasInteresesDataSetTableAdapters.TableAdapterManager.UpdateOrderOption.InsertUpdateDelete;
+
+            // ── SEPARADOR visual entre panel inputs y grid ─────────────
+            var sep = new System.Windows.Forms.Panel
+            {
+                BackColor = colorBorde,
+                Location = new System.Drawing.Point(0, 199),
+                Size = new System.Drawing.Size(1020, 1)
+            };
+
+            // ── FORM ──────────────────────────────────────────────────
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = colorFondo;
+            this.ClientSize = new System.Drawing.Size(1020, 590);
+            this.Font = fuenteBase;
+            this.Name = "Form1";
+            this.Text = "Finanzas · Intereses Escalonados";
+            this.Controls.AddRange(new System.Windows.Forms.Control[] {
+                this.pnlHeader,
+                this.movimientosBindingNavigator,
+                this.pnlInputs,
+                sep,
+                this.pnlGrid
+            });
+
+            ((System.ComponentModel.ISupportInitialize)(this.movimientosBindingNavigator)).EndInit();
+            this.movimientosBindingNavigator.ResumeLayout(false);
+            this.movimientosBindingNavigator.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.resultadosCalculoDataGridView)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.finanzasInteresesDataSet)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.resultadosCalculoBindingSource)).EndInit();
+            this.pnlHeader.ResumeLayout(false);
+            this.pnlHeader.PerformLayout();
+            this.pnlInputs.ResumeLayout(false);
+            this.pnlInputs.PerformLayout();
+            this.pnlGrid.ResumeLayout(false);
+            this.pnlGrid.PerformLayout();
+            this.ResumeLayout(false);
+            this.PerformLayout();
+        }
+
+        #endregion
+
+        // ── Controles declarados ───────────────────────────────────────
+        private System.Windows.Forms.Panel pnlHeader;
+        private System.Windows.Forms.Label lblTitulo;
+        private System.Windows.Forms.Label lblSaldoActual;
+        private System.Windows.Forms.Panel pnlInputs;
+        private System.Windows.Forms.Label lblFecha;
+        private System.Windows.Forms.Label lblMonto;
+        private System.Windows.Forms.Label lblTipo;
+        private System.Windows.Forms.Label lblDescripcion;
+        private System.Windows.Forms.Panel pnlGrid;
+        private System.Windows.Forms.Label lblResultados;
+        private FinanzasInteresesDataSet finanzasInteresesDataSet;
+        private System.Windows.Forms.BindingSource movimientosBindingSource;
+        private FinanzasInteresesDataSetTableAdapters.TableAdapterManager tableAdapterManager;
+        private System.Windows.Forms.BindingNavigator movimientosBindingNavigator;
+        private System.Windows.Forms.ToolStripButton bindingNavigatorAddNewItem;
+        private System.Windows.Forms.ToolStripLabel bindingNavigatorCountItem;
+        private System.Windows.Forms.ToolStripButton bindingNavigatorDeleteItem;
+        private System.Windows.Forms.ToolStripButton bindingNavigatorMoveFirstItem;
+        private System.Windows.Forms.ToolStripButton bindingNavigatorMovePreviousItem;
+        private System.Windows.Forms.ToolStripSeparator bindingNavigatorSeparator;
+        private System.Windows.Forms.ToolStripTextBox bindingNavigatorPositionItem;
+        private System.Windows.Forms.ToolStripSeparator bindingNavigatorSeparator1;
+        private System.Windows.Forms.ToolStripButton bindingNavigatorMoveNextItem;
+        private System.Windows.Forms.ToolStripButton bindingNavigatorMoveLastItem;
+        private System.Windows.Forms.ToolStripSeparator bindingNavigatorSeparator2;
+        private System.Windows.Forms.ToolStripButton movimientosBindingNavigatorSaveItem;
+        private System.Windows.Forms.DateTimePicker fechaDateTimePicker;
+        private System.Windows.Forms.TextBox montoTextBox;
+        private System.Windows.Forms.ComboBox tipoComboBox;
+        private System.Windows.Forms.TextBox descripcionTextBox;
+        private System.Windows.Forms.Button BtnEliminar;
+        private System.Windows.Forms.Button BtnCalcular;
+        private System.Windows.Forms.Button BtnInsertar;
+        private System.Windows.Forms.BindingSource resultadosCalculoBindingSource;
+        private FinanzasInteresesDataSetTableAdapters.ResultadosCalculoTableAdapter resultadosCalculoTableAdapter;
+        private System.Windows.Forms.DataGridView resultadosCalculoDataGridView;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colFecha;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colDias;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colSaldoAnterior;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colTasaAplicada;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colInteresGenerado;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colMovimiento;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colSaldoFinal;
+    }
+}

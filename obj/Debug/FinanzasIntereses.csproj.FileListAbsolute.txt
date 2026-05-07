@@ -1,0 +1,10 @@
+C:\Users\jonat\source\repos\FinanzasIntereses\bin\Debug\FinanzasIntereses.exe.config
+C:\Users\jonat\source\repos\FinanzasIntereses\bin\Debug\FinanzasIntereses.exe
+C:\Users\jonat\source\repos\FinanzasIntereses\bin\Debug\FinanzasIntereses.pdb
+C:\Users\jonat\source\repos\FinanzasIntereses\obj\Debug\FinanzasIntereses.csproj.AssemblyReference.cache
+C:\Users\jonat\source\repos\FinanzasIntereses\obj\Debug\FinanzasIntereses.Form1.resources
+C:\Users\jonat\source\repos\FinanzasIntereses\obj\Debug\FinanzasIntereses.Properties.Resources.resources
+C:\Users\jonat\source\repos\FinanzasIntereses\obj\Debug\FinanzasIntereses.csproj.GenerateResource.cache
+C:\Users\jonat\source\repos\FinanzasIntereses\obj\Debug\FinanzasIntereses.csproj.CoreCompileInputs.cache
+C:\Users\jonat\source\repos\FinanzasIntereses\obj\Debug\FinanzasIntereses.exe
+C:\Users\jonat\source\repos\FinanzasIntereses\obj\Debug\FinanzasIntereses.pdb
